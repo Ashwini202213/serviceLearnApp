@@ -1,66 +1,153 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAppState } from "@/context/app-state";
+import styles from "./page.module.css";
+import { Star, ArrowRight, BookOpen, Compass, Award } from "lucide-react";
+
+export default function StudentHome() {
+  const { courses, setRole } = useAppState();
+  const router = useRouter();
+
+  // Filter only published courses for featured grid
+  const featuredCourses = courses.filter((c) => c.status === "Published").slice(0, 4);
+
+  const handleExploreCourses = () => {
+    router.push("/courses");
+  };
+
+  const handleOurTutors = () => {
+    setRole("Admin");
+    router.push("/admin/tutors");
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="animate-fade-in">
+      {/* Hero Banner */}
+      <section className={styles.heroContainer}>
+        <div className={styles.heroContent}>
+          <h1 className={styles.heroTitle}>
+            Advance Your Career with<br />ServiceNow Expertise
+          </h1>
+          <p className={styles.heroSubtext}>
+            Industry-focused courses, expert tutors, and hands-on learning to help you master ServiceNow administration, developer scripting, and ITSM implementations.
           </p>
+          <div className={styles.ctaGroup}>
+            <button onClick={handleExploreCourses} className={styles.primaryBtn}>
+              Explore Courses
+            </button>
+            <button onClick={handleOurTutors} className={styles.secondaryBtn}>
+              Our Tutors
+            </button>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={styles.heroVisual}>
+          {/* Main Simulated Screen */}
+          <div className={styles.laptopMockup}>
+            <div className={styles.laptopScreen}>
+              <div className={styles.screenHeader}>
+                <div className={styles.dotGroup}>
+                  <span className={styles.dotRed}></span>
+                  <span className={styles.dotYellow}></span>
+                  <span className={styles.dotGreen}></span>
+                </div>
+                <div className={styles.mockAddressBar}>servicelearn.com/courses</div>
+              </div>
+              <div className={styles.screenBody}>
+                {/* Mock dashboard content */}
+                <div className={styles.mockStats}>
+                  <div className={styles.mockStatCard}></div>
+                  <div className={styles.mockStatCard}></div>
+                </div>
+                <div className={styles.mockChart}></div>
+              </div>
+            </div>
+          </div>
+          
+          {/* Floating Feature Cards */}
+          <div className={`${styles.floatingCard} ${styles.cardLearn}`}>
+            <div className={styles.cardIconBox} style={{ background: "linear-gradient(135deg, #818cf8, #4f46e5)" }}>
+              <BookOpen size={14} color="white" />
+            </div>
+            <div className={styles.cardText}>
+              <span className={styles.cardTitleText}>Learn</span>
+              <span className={styles.cardSubText}>34 Lessons</span>
+            </div>
+          </div>
+
+          <div className={`${styles.floatingCard} ${styles.cardPractice}`}>
+            <div className={styles.cardIconBox} style={{ background: "linear-gradient(135deg, #34d399, #059669)" }}>
+              <Compass size={14} color="white" />
+            </div>
+            <div className={styles.cardText}>
+              <span className={styles.cardTitleText}>Practice</span>
+              <span className={styles.cardSubText}>Labs & Exams</span>
+            </div>
+          </div>
+
+          <div className={`${styles.floatingCard} ${styles.cardCertify}`}>
+            <div className={styles.cardIconBox} style={{ background: "linear-gradient(135deg, #fbbf24, #d97706)" }}>
+              <Award size={14} color="white" />
+            </div>
+            <div className={styles.cardText}>
+              <span className={styles.cardTitleText}>Certify</span>
+              <span className={styles.cardSubText}>Official CSA</span>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Featured Courses Section */}
+      <section>
+        <div className={styles.featuredHeader}>
+          <h2 className={styles.sectionTitle}>Featured Courses</h2>
+          <Link href="/courses" className={styles.viewAllLink}>
+            View All <ArrowRight size={14} style={{ display: "inline", verticalAlign: "middle" }} />
+          </Link>
+        </div>
+
+        <div className={styles.coursesGrid}>
+          {featuredCourses.map((course) => (
+            <Link
+              href={`/courses/${course.id}`}
+              key={course.id}
+              className={styles.courseCard}
+            >
+              <div className={styles.cardHeader}>
+                <span className={styles.categoryTag}>{course.category}</span>
+                <div className={styles.logoBox}>servicenow</div>
+              </div>
+              <div className={styles.cardBody}>
+                <h3 className={styles.cardTitle}>{course.title}</h3>
+                
+                <div className={styles.badgeGroup}>
+                  <span
+                    className={`${styles.levelBadge} ${
+                      course.level === "Beginner"
+                        ? styles.levelBeginner
+                        : course.level === "Intermediate"
+                        ? styles.levelIntermediate
+                        : styles.levelAdvanced
+                    }`}
+                  >
+                    {course.level}
+                  </span>
+                  
+                  <div className={styles.ratingBox}>
+                    <Star size={12} fill="var(--warning-color)" color="var(--warning-color)" />
+                    <span>
+                      {course.rating} ({course.ratingCount})
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
